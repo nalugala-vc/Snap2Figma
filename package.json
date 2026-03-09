@@ -1,0 +1,20 @@
+{
+  "name": "figma-screenshot-to-figma",
+  "version": "1.0.0",
+  "description": "Convert screenshots to editable Figma files using AI via OpenRouter",
+  "scripts": {
+    "build": "webpack --mode production",
+    "watch": "webpack --mode development --watch",
+    "dev": "webpack --mode development"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.90.0",
+    "css-loader": "^6.8.1",
+    "html-webpack-plugin": "^5.5.3",
+    "style-loader": "^3.3.3",
+    "ts-loader": "^9.4.4",
+    "typescript": "^5.1.6",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4"
+  }
+}

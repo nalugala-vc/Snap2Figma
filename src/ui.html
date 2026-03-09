@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Screenshot to Figma</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0D0D0F;
+    --surface: #16161A;
+    --surface2: #1E1E24;
+    --border: #2A2A35;
+    --accent: #7C6AF7;
+    --accent2: #4ECDC4;
+    --text: #F0F0F5;
+    --text2: #8888A0;
+    --success: #4ECDC4;
+    --error: #FF6B6B;
+    --warning: #FFD166;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-icon {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .logo-text {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+  }
+  .logo-text span { color: var(--accent); }
+
+  .settings-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    border-radius: 8px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .settings-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: flex;
+    padding: 12px 20px 0;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .tab {
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    border: 1px solid transparent;
+    border-bottom: none;
+    transition: all 0.2s;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    position: relative;
+    bottom: -1px;
+  }
+  .tab.active {
+    color: var(--text);
+    border-color: var(--border);
+    background: var(--bg);
+    border-bottom-color: var(--bg);
+  }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  /* ── Main Content ── */
+  .content { padding: 20px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ── Upload Zone ── */
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+  .upload-zone::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(124,106,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .upload-zone:hover, .upload-zone.drag-over {
+    border-color: var(--accent);
+    background: rgba(124,106,247,0.06);
+  }
+  .upload-zone.has-image {
+    padding: 0;
+    border-style: solid;
+    border-color: var(--accent);
+  }
+  .upload-icon { font-size: 36px; margin-bottom: 12px; opacity: 0.6; }
+  .upload-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .upload-hint { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .upload-hint kbd {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+  }
+
+  #preview-img {
+    width: 100%;
+    border-radius: 14px;
+    display: block;
+    max-height: 220px;
+    object-fit: cover;
+  }
+  .preview-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .upload-zone.has-image:hover .preview-overlay { opacity: 1; }
+  .overlay-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .overlay-btn:hover { background: var(--surface2); border-color: var(--accent); }
+
+  /* ── Model Selector ── */
+  .section { margin-top: 16px; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+  .model-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .model-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .model-card:hover { border-color: var(--accent); }
+  .model-card.selected {
+    border-color: var(--accent);
+    background: rgba(124,106,247,0.1);
+  }
+  .model-card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 8px; right: 10px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .model-name {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .model-desc { font-size: 11px; color: var(--text2); }
+  .model-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .badge-fast { background: rgba(78,205,196,0.15); color: var(--accent2); }
+  .badge-best { background: rgba(124,106,247,0.2); color: var(--accent); }
+  .badge-free { background: rgba(255,209,102,0.15); color: var(--warning); }
+
+  /* ── Options ── */
+  .options-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .option-toggle {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text2);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .option-toggle.on {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(124,106,247,0.1);
+  }
+  .option-toggle .toggle-icon { font-size: 14px; display: block; margin-bottom: 2px; }
+
+  /* ── Generate Button ── */
+  .generate-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent), #9B8AF8);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .generate-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .generate-btn:hover:not(:disabled)::before { opacity: 1; }
+  .generate-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(124,106,247,0.4); }
+  .generate-btn:active:not(:disabled) { transform: translateY(0); }
+  .generate-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* ── Progress ── */
+  .progress-wrap {
+    margin-top: 16px;
+    display: none;
+  }
+  .progress-wrap.visible { display: block; }
+  .progress-bar-bg {
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+  .progress-text {
+    font-size: 11px;
+    color: var(--text2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── Log ── */
+  .log-box {
+    margin-top: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    max-height: 120px;
+    overflow-y: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text2);
+    display: none;
+  }
+  .log-box.visible { display: block; }
+  .log-line { padding: 2px 0; border-bottom: 1px solid var(--border); }
+  .log-line:last-child { border: none; }
+  .log-line.success { color: var(--success); }
+  .log-line.error { color: var(--error); }
+  .log-line.info { color: var(--accent); }
+
+  /* ── Settings Panel ── */
+  .input-group { margin-bottom: 14px; }
+  .input-label { font-size: 11px; font-weight: 500; color: var(--text2); margin-bottom: 6px; display: block; letter-spacing: 0.5px; text-transform: uppercase; }
+  .input-field {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input-field:focus { border-color: var(--accent); }
+  .input-field::placeholder { color: var(--text2); opacity: 0.5; }
+
+  .save-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .save-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .info-box {
+    background: rgba(124,106,247,0.08);
+    border: 1px solid rgba(124,106,247,0.2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-top: 16px;
+  }
+  .info-box a { color: var(--accent); text-decoration: none; }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 100;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast.success { border-color: var(--success); color: var(--success); }
+  .toast.error { border-color: var(--error); color: var(--error); }
+
+  /* ── Spinner ── */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  /* ── Pulse animation for loading ── */
+  @keyframes pulse { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+  .pulse { animation: pulse 1.5s ease-in-out infinite; }
+
+  /* ── File input hidden ── */
+  #file-input { display: none; }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="logo">
+    <div class="logo-icon">✦</div>
+    <div class="logo-text">Screenshot<span>2Figma</span></div>
+  </div>
+  <button class="settings-btn" onclick="switchTab('settings')">⚙ Settings</button>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab active" id="tab-convert" onclick="switchTab('convert')">Convert</button>
+  <button class="tab" id="tab-settings" onclick="switchTab('settings')">Settings</button>
+</div>
+
+<!-- Convert Panel -->
+<div class="content">
+  <div class="panel active" id="panel-convert">
+
+    <!-- Upload Zone -->
+    <div class="upload-zone" id="upload-zone" onclick="triggerUpload()">
+      <input type="file" id="file-input" accept="image/*" onchange="handleFileSelect(event)" />
+      <div id="upload-placeholder">
+        <div class="upload-icon">🖼</div>
+        <div class="upload-title">Drop your screenshot here</div>
+        <div class="upload-hint">
+          or click to browse · paste with <kbd>⌘V</kbd><br />
+          Supports PNG, JPG, WebP
+        </div>
+      </div>
+      <img id="preview-img" style="display:none;" />
+      <div class="preview-overlay" id="preview-overlay">
+        <button class="overlay-btn" onclick="triggerUpload(); event.stopPropagation();">Change Image</button>
+        <button class="overlay-btn" onclick="clearImage(); event.stopPropagation();" style="color:var(--error)">Remove</button>
+      </div>
+    </div>
+
+    <!-- Model Selection -->
+    <div class="section">
+      <div class="section-label">AI Model</div>
+      <div class="model-grid">
+        <div class="model-card selected" data-model="anthropic/claude-3.5-sonnet" onclick="selectModel(this)">
+          <div class="model-name">Claude 3.5 Sonnet</div>
+          <div class="model-desc">Best layout accuracy</div>
+          <span class="model-badge badge-best">Recommended</span>
+        </div>
+        <div class="model-card" data-model="openai/gpt-4o" onclick="selectModel(this)">
+          <div class="model-name">GPT-4o</div>
+          <div class="model-desc">Fast & reliable</div>
+          <span class="model-badge badge-fast">Fast</span>
+        </div>
+        <div class="model-card" data-model="google/gemini-2.0-flash-exp:free" onclick="selectModel(this)">
+          <div class="model-name">Gemini 2.0 Flash</div>
+          <div class="model-desc">Google vision model</div>
+          <span class="model-badge badge-free">Free tier</span>
+        </div>
+        <div class="model-card" data-model="meta-llama/llama-3.2-11b-vision-instruct:free" onclick="selectModel(this)">
+          <div class="model-name">Llama 3.2 Vision</div>
+          <div class="model-desc">Open source</div>
+          <span class="model-badge badge-free">Free tier</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Options -->
+    <div class="section">
+      <div class="section-label">Options</div>
+      <div class="options-row">
+        <button class="option-toggle on" id="opt-shadows" onclick="toggleOption(this)">
+          <span class="toggle-icon">🌫</span>Shadows
+        </button>
+        <button class="option-toggle on" id="opt-autolayout" onclick="toggleOption(this)">
+          <span class="toggle-icon">⊞</span>Auto Layout
+        </button>
+        <button class="option-toggle on" id="opt-groups" onclick="toggleOption(this)">
+          <span class="toggle-icon">▦</span>Group Layers
+        </button>
+        <button class="option-toggle" id="opt-verbose" onclick="toggleOption(this)">
+          <span class="toggle-icon">📋</span>Verbose Log
+        </button>
+      </div>
+    </div>
+
+    <!-- Generate -->
+    <button class="generate-btn" id="generate-btn" onclick="generate()" disabled>
+      <span id="btn-icon">✦</span>
+      <span id="btn-text">Generate Figma Design</span>
+    </button>
+
+    <!-- Progress -->
+    <div class="progress-wrap" id="progress-wrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-text" id="progress-text">Initializing...</div>
+    </div>
+
+    <!-- Log -->
+    <div class="log-box" id="log-box"></div>
+
+  </div>
+
+  <!-- Settings Panel -->
+  <div class="panel" id="panel-settings">
+    <div class="input-group">
+      <label class="input-label">OpenRouter API Key</label>
+      <input type="password" id="api-key-input" class="input-field" placeholder="sk-or-v1-..." />
+    </div>
+    <button class="save-btn" onclick="saveApiKey()">Save Key</button>
+
+    <div class="divider"></div>
+
+    <div class="input-group">
+      <label class="input-label">Custom Model ID</label>
+      <input type="text" id="custom-model-input" class="input-field" placeholder="e.g. anthropic/claude-3-opus" />
+    </div>
+
+    <div class="info-box">
+      Get your API key from <a href="#" onclick="openLink('https://openrouter.ai/keys')">openrouter.ai/keys</a>.<br />
+      OpenRouter gives you unified access to 200+ AI models.<br /><br />
+      Your key is stored <strong>locally</strong> in Figma — never sent to any server other than OpenRouter.
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────────
+let imageBase64 = null;
+let selectedModel = 'anthropic/claude-3.5-sonnet';
+let isGenerating = false;
+let apiKey = '';
+
+// ── Init ───────────────────────────────────────────────────────────────────
+window.onload = () => {
+  parent.postMessage({ pluginMessage: { type: 'get-api-key' } }, '*');
+  setupDragDrop();
+  setupPaste();
+};
+
+window.onmessage = (event) => {
+  const msg = event.data.pluginMessage;
+  if (!msg) return;
+
+  if (msg.type === 'api-key-loaded') {
+    apiKey = msg.key || '';
+    document.getElementById('api-key-input').value = apiKey;
+  }
+  if (msg.type === 'api-key-saved') {
+    showToast('API key saved ✓', 'success');
+  }
+  if (msg.type === 'progress') {
+    updateProgress(msg.message, msg.percent || null);
+  }
+  if (msg.type === 'generation-complete') {
+    onGenerationComplete();
+  }
+  if (msg.type === 'error') {
+    onError(msg.message);
+  }
+};
+
+// ── Tab Switching ──────────────────────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+// ── Image Handling ─────────────────────────────────────────────────────────
+function triggerUpload() {
+  if (isGenerating) return;
+  document.getElementById('file-input').click();
+}
+
+function handleFileSelect(event) {
+  const file = event.target.files[0];
+  if (file) loadImageFile(file);
+}
+
+function loadImageFile(file) {
+  if (!file.type.startsWith('image/')) {
+    showToast('Please upload an image file', 'error');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const result = e.target.result;
+    imageBase64 = result.split(',')[1];
+    showPreview(result);
+  };
+  reader.readAsDataURL(file);
+}
+
+function showPreview(dataUrl) {
+  const zone = document.getElementById('upload-zone');
+  const img = document.getElementById('preview-img');
+  const placeholder = document.getElementById('upload-placeholder');
+
+  img.src = dataUrl;
+  img.style.display = 'block';
+  placeholder.style.display = 'none';
+  zone.classList.add('has-image');
+  document.getElementById('generate-btn').disabled = false;
+  logLine('Image loaded ✓', 'success');
+}
+
+function clearImage() {
+  imageBase64 = null;
+  const zone = document.getElementById('upload-zone');
+  const img = document.getElementById('preview-img');
+  const placeholder = document.getElementById('upload-placeholder');
+  img.src = '';
+  img.style.display = 'none';
+  placeholder.style.display = 'block';
+  zone.classList.remove('has-image');
+  document.getElementById('generate-btn').disabled = true;
+  document.getElementById('file-input').value = '';
+}
+
+function setupDragDrop() {
+  const zone = document.getElementById('upload-zone');
+  zone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    zone.classList.add('drag-over');
+  });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) loadImageFile(file);
+  });
+}
+
+function setupPaste() {
+  document.addEventListener('paste', (e) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        const file = item.getAsFile();
+        if (file) loadImageFile(file);
+        break;
+      }
+    }
+  });
+}
+
+// ── Model Selection ────────────────────────────────────────────────────────
+function selectModel(card) {
+  document.querySelectorAll('.model-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedModel = card.dataset.model;
+}
+
+function toggleOption(btn) {
+  btn.classList.toggle('on');
+}
+
+// ── Generate ───────────────────────────────────────────────────────────────
+async function generate() {
+  if (!imageBase64) { showToast('Please upload a screenshot first', 'error'); return; }
+
+  const currentKey = document.getElementById('api-key-input').value.trim() || apiKey;
+  if (!currentKey) { showToast('Please add your OpenRouter API key in Settings', 'error'); switchTab('settings'); return; }
+
+  apiKey = currentKey;
+  isGenerating = true;
+  setGeneratingState(true);
+  showProgress(true);
+  clearLog();
+  showLog(true);
+
+  try {
+    logLine('Sending image to AI model...', 'info');
+    updateProgress('Analyzing screenshot with AI...', 5);
+
+    const customModel = document.getElementById('custom-model-input').value.trim();
+    const model = customModel || selectedModel;
+
+    const options = {
+      shadows: document.getElementById('opt-shadows').classList.contains('on'),
+      autoLayout: document.getElementById('opt-autolayout').classList.contains('on'),
+      groups: document.getElementById('opt-groups').classList.contains('on'),
+    };
+
+    const designTree = await analyzeScreenshot(imageBase64, apiKey, model, options);
+    logLine(`AI parsed ${countLayers(designTree.layers)} layers`, 'success');
+    updateProgress('Building Figma layers...', 40);
+
+    parent.postMessage({ pluginMessage: { type: 'generate-design', designTree } }, '*');
+
+  } catch (err) {
+    onError(err.message);
+  }
+}
+
+async function analyzeScreenshot(base64, key, model, options) {
+  const prompt = buildPrompt(options);
+
+  const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${key}`,
+      'Content-Type': 'application/json',
+      'HTTP-Referer': 'https://figma.com',
+      'X-Title': 'Screenshot to Figma Plugin',
+    },
+    body: JSON.stringify({
+      model: model,
+      max_tokens: 8000,
+      messages: [
+        {
+          role: 'user',
+          content: [
+            {
+              type: 'image_url',
+              image_url: { url: `data:image/png;base64,${base64}` },
+            },
+            {
+              type: 'text',
+              text: prompt,
+            },
+          ],
+        },
+      ],
+    }),
+  });
+
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.error?.message || `API error ${response.status}`);
+  }
+
+  const data = await response.json();
+  const content = data.choices?.[0]?.message?.content;
+  if (!content) throw new Error('No response from AI model');
+
+  logLine('AI response received, parsing...', 'info');
+  return parseAIResponse(content);
+}
+
+function buildPrompt(options) {
+  return `Analyze this UI screenshot and convert it to a precise Figma design JSON.
+
+Return ONLY valid JSON — no markdown, no backticks, no explanation. Just raw JSON.
+
+JSON structure:
+{
+  "frame": {
+    "name": "Design Name",
+    "width": <number>,
+    "height": <number>,
+    "background": "<hex color>"
+  },
+  "layers": [<layer objects>]
+}
+
+Each layer object:
+{
+  "type": "FRAME" | "RECTANGLE" | "TEXT" | "ELLIPSE" | "LINE",
+  "name": "<descriptive name>",
+  "x": <number>,
+  "y": <number>,
+  "width": <number>,
+  "height": <number>,
+  "fill": "<hex>",
+  "cornerRadius": <number>,
+  "opacity": <0-1>,
+  ${options.shadows ? '"shadow": true,' : ''}
+  "border": { "color": "<hex>", "width": <number> },
+  ${options.autoLayout ? '"layoutMode": "HORIZONTAL" | "VERTICAL" | "NONE",' : ''}
+  "paddingTop": <number>,
+  "paddingBottom": <number>,
+  "paddingLeft": <number>,
+  "paddingRight": <number>,
+  "gap": <number>,
+  "children": [<nested layers>],
+  // TEXT only:
+  "content": "<text string>",
+  "fontSize": <number>,
+  "fontWeight": "Regular" | "Medium" | "SemiBold" | "Bold",
+  "fontFamily": "<font name>",
+  "color": "<hex>",
+  "textAlign": "left" | "center" | "right"
+}
+
+Rules:
+1. Measure x/y/width/height in pixels relative to the full screenshot dimensions
+2. Use accurate hex colors (#RRGGBB format only)
+3. Nest layers logically — e.g. a card FRAME should contain its child text and icon layers
+4. Name layers descriptively: "Navbar", "Hero Title", "Primary Button", "Card", etc.
+5. Detect and include ALL visible text with exact content
+6. Include background shapes, cards, modals, navbars, sidebars, buttons, inputs
+7. ${options.groups ? 'Group related elements in FRAME containers' : 'Flatten layers without grouping'}
+8. ${options.shadows ? 'Set shadow:true on cards, modals, dropdowns' : 'Omit shadows'}
+9. Return ONLY the JSON object. Start with { and end with }`;
+}
+
+function parseAIResponse(content) {
+  // Strip any markdown fences
+  let cleaned = content.trim();
+  cleaned = cleaned.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
+
+  // Find JSON object
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if (start === -1 || end === -1) throw new Error('AI did not return valid JSON structure');
+
+  const jsonStr = cleaned.substring(start, end + 1);
+  try {
+    return JSON.parse(jsonStr);
+  } catch (e) {
+    // Try to fix common JSON issues
+    const fixed = jsonStr
+      .replace(/,\s*}/g, '}')
+      .replace(/,\s*]/g, ']')
+      .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?:/g, '"$2":');
+    return JSON.parse(fixed);
+  }
+}
+
+function countLayers(layers) {
+  if (!layers) return 0;
+  return layers.reduce((sum, l) => sum + 1 + countLayers(l.children), 0);
+}
+
+// ── State Updates ──────────────────────────────────────────────────────────
+function setGeneratingState(on) {
+  const btn = document.getElementById('generate-btn');
+  const icon = document.getElementById('btn-icon');
+  const text = document.getElementById('btn-text');
+  btn.disabled = on;
+  if (on) {
+    icon.innerHTML = '<div class="spinner"></div>';
+    text.textContent = 'Generating...';
+  } else {
+    icon.textContent = '✦';
+    text.textContent = 'Generate Figma Design';
+  }
+}
+
+function showProgress(visible) {
+  document.getElementById('progress-wrap').classList.toggle('visible', visible);
+}
+
+function updateProgress(msg, percent) {
+  document.getElementById('progress-text').textContent = msg;
+  if (percent !== null) {
+    document.getElementById('progress-fill').style.width = percent + '%';
+  }
+  logLine(msg);
+}
+
+function showLog(visible) {
+  document.getElementById('log-box').classList.toggle('visible', visible);
+}
+
+function clearLog() {
+  document.getElementById('log-box').innerHTML = '';
+}
+
+function logLine(msg, type = '') {
+  const box = document.getElementById('log-box');
+  const verbose = document.getElementById('opt-verbose').classList.contains('on');
+  if (!verbose && type === '') return;
+  const line = document.createElement('div');
+  line.className = 'log-line ' + type;
+  line.textContent = `→ ${msg}`;
+  box.appendChild(line);
+  box.scrollTop = box.scrollHeight;
+}
+
+function onGenerationComplete() {
+  isGenerating = false;
+  setGeneratingState(false);
+  document.getElementById('progress-fill').style.width = '100%';
+  updateProgress('✓ Design generated successfully!', 100);
+  logLine('All layers created in Figma ✓', 'success');
+  showToast('Design generated! ✓', 'success');
+  setTimeout(() => showProgress(false), 3000);
+}
+
+function onError(message) {
+  isGenerating = false;
+  setGeneratingState(false);
+  showProgress(false);
+  logLine('Error: ' + message, 'error');
+  showToast(message, 'error');
+}
+
+// ── Settings ───────────────────────────────────────────────────────────────
+function saveApiKey() {
+  const key = document.getElementById('api-key-input').value.trim();
+  if (!key) { showToast('Please enter an API key', 'error'); return; }
+  apiKey = key;
+  parent.postMessage({ pluginMessage: { type: 'save-api-key', key } }, '*');
+}
+
+function openLink(url) {
+  window.open(url, '_blank');
+}
+
+// ── Toast ──────────────────────────────────────────────────────────────────
+function showToast(msg, type = '') {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'toast ' + type + ' show';
+  setTimeout(() => { toast.classList.remove('show'); }, 3000);
+}
+</script>
+</body>
+</html>
