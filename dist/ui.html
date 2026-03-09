@@ -16,454 +16,273 @@
     --warning: #FFD166;
   }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
 
-  /* ── Header ── */
   .header {
-    padding: 16px 20px 14px;
+    padding: 14px 20px;
     border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between;
     background: var(--surface);
   }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .logo { display: flex; align-items: center; gap: 10px; }
   .logo-icon {
     width: 28px; height: 28px;
     background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px;
+    border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px;
   }
-  .logo-text {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: -0.2px;
-  }
+  .logo-text { font-size: 13px; font-weight: 600; }
   .logo-text span { color: var(--accent); }
 
-  .settings-btn {
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--text2);
-    border-radius: 8px;
-    padding: 5px 10px;
-    cursor: pointer;
-    font-size: 12px;
-    font-family: 'DM Sans', sans-serif;
-    transition: all 0.2s;
-  }
-  .settings-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* ── Tabs ── */
   .tabs {
-    display: flex;
-    padding: 12px 20px 0;
-    gap: 4px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface);
+    display: flex; padding: 10px 20px 0; gap: 4px;
+    border-bottom: 1px solid var(--border); background: var(--surface);
   }
   .tab {
-    padding: 8px 14px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text2);
-    cursor: pointer;
-    border-radius: 8px 8px 0 0;
-    border: 1px solid transparent;
-    border-bottom: none;
-    transition: all 0.2s;
-    background: none;
-    font-family: 'DM Sans', sans-serif;
-    position: relative;
-    bottom: -1px;
+    padding: 7px 14px; font-size: 12px; font-weight: 500; color: var(--text2);
+    cursor: pointer; border-radius: 8px 8px 0 0; border: 1px solid transparent;
+    border-bottom: none; transition: all 0.2s; background: none;
+    font-family: 'DM Sans', sans-serif; position: relative; bottom: -1px;
   }
-  .tab.active {
-    color: var(--text);
-    border-color: var(--border);
-    background: var(--bg);
-    border-bottom-color: var(--bg);
-  }
-  .tab:hover:not(.active) { color: var(--text); }
+  .tab.active { color: var(--text); border-color: var(--border); background: var(--bg); border-bottom-color: var(--bg); }
 
-  /* ── Main Content ── */
-  .content { padding: 20px; }
+  .content { padding: 16px 20px; }
   .panel { display: none; }
   .panel.active { display: block; }
 
   /* ── Upload Zone ── */
   .upload-zone {
-    border: 2px dashed var(--border);
-    border-radius: 16px;
-    padding: 40px 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.3s;
-    background: var(--surface);
-    position: relative;
-    overflow: hidden;
+    border: 2px dashed var(--border); border-radius: 14px; padding: 32px 20px;
+    text-align: center; cursor: pointer; transition: all 0.3s;
+    background: var(--surface); position: relative; overflow: hidden;
   }
   .upload-zone::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(124,106,247,0.08) 0%, transparent 70%);
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(124,106,247,0.07) 0%, transparent 70%);
     pointer-events: none;
   }
-  .upload-zone:hover, .upload-zone.drag-over {
-    border-color: var(--accent);
-    background: rgba(124,106,247,0.06);
-  }
-  .upload-zone.has-image {
-    padding: 0;
-    border-style: solid;
-    border-color: var(--accent);
-  }
-  .upload-icon { font-size: 36px; margin-bottom: 12px; opacity: 0.6; }
-  .upload-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
-  .upload-hint { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .upload-zone:hover, .upload-zone.drag-over { border-color: var(--accent); background: rgba(124,106,247,0.05); }
+  .upload-zone.has-image { padding: 0; border-style: solid; border-color: var(--accent); }
+  .upload-icon { font-size: 32px; margin-bottom: 10px; opacity: 0.6; }
+  .upload-title { font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+  .upload-hint { font-size: 11px; color: var(--text2); line-height: 1.5; }
   .upload-hint kbd {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1px 6px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1px 5px; font-family: 'DM Mono', monospace; font-size: 10px;
   }
-
-  #preview-img {
-    width: 100%;
-    border-radius: 14px;
-    display: block;
-    max-height: 220px;
-    object-fit: cover;
-  }
+  #preview-img { width: 100%; border-radius: 12px; display: block; max-height: 200px; object-fit: cover; }
   .preview-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    opacity: 0;
-    transition: opacity 0.2s;
+    position: absolute; inset: 0; background: rgba(0,0,0,0.55); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    opacity: 0; transition: opacity 0.2s;
   }
   .upload-zone.has-image:hover .preview-overlay { opacity: 1; }
   .overlay-btn {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 12px;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    transition: all 0.2s;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 12px; border-radius: 7px; font-size: 11px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all 0.2s;
   }
-  .overlay-btn:hover { background: var(--surface2); border-color: var(--accent); }
+  .overlay-btn:hover { border-color: var(--accent); }
 
-  /* ── Model Selector ── */
-  .section { margin-top: 16px; }
-  .section-label {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--text2);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-bottom: 8px;
+  /* ── Crop Banner ── */
+  .crop-banner {
+    display: none; margin-top: 10px;
+    background: rgba(255,209,102,0.08); border: 1px solid rgba(255,209,102,0.25);
+    border-radius: 10px; padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .model-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+  .crop-banner-text { font-size: 11px; color: var(--warning); line-height: 1.4; }
+  .crop-btn {
+    background: rgba(255,209,102,0.15); border: 1px solid rgba(255,209,102,0.3);
+    color: var(--warning); padding: 6px 12px; border-radius: 7px;
+    font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    font-family: 'DM Sans', sans-serif; transition: all 0.2s; flex-shrink: 0;
   }
-  .model-card {
-    background: var(--surface);
+  .crop-btn:hover { background: rgba(255,209,102,0.25); }
+
+  /* ── Crop Modal ── */
+  .crop-modal {
+    display: none; position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.85); flex-direction: column;
+  }
+  .crop-modal.open { display: flex; }
+  .crop-header {
+    padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .crop-title { font-size: 13px; font-weight: 600; }
+  .crop-hint { font-size: 11px; color: var(--text2); }
+  .crop-actions { display: flex; gap: 8px; }
+  .crop-cancel {
+    background: none; border: 1px solid var(--border); color: var(--text2);
+    padding: 6px 12px; border-radius: 7px; cursor: pointer; font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .crop-confirm {
+    background: var(--accent); border: none; color: white;
+    padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 11px;
+    font-weight: 600; font-family: 'DM Sans', sans-serif;
+  }
+  .crop-body {
+    flex: 1; overflow: auto; display: flex; align-items: center;
+    justify-content: center; padding: 20px;
+  }
+  .crop-canvas-wrap {
+    position: relative; display: inline-block; cursor: crosshair; user-select: none;
+  }
+  #crop-canvas { display: block; max-width: 100%; max-height: calc(100vh - 140px); }
+  .crop-selection {
+    position: absolute; border: 2px solid var(--accent); pointer-events: none;
+    background: rgba(124,106,247,0.12);
+    box-shadow: 0 0 0 9999px rgba(0,0,0,0.5);
+  }
+  .crop-selection-handle {
+    position: absolute; width: 10px; height: 10px;
+    background: var(--accent); border-radius: 2px;
+  }
+  .handle-tl { top: -5px; left: -5px; cursor: nw-resize; }
+  .handle-tr { top: -5px; right: -5px; cursor: ne-resize; }
+  .handle-bl { bottom: -5px; left: -5px; cursor: sw-resize; }
+  .handle-br { bottom: -5px; right: -5px; cursor: se-resize; }
+  .crop-dims {
+    position: absolute; bottom: -26px; left: 0; font-size: 10px;
+    color: var(--accent); font-family: 'DM Mono', monospace;
+    background: var(--surface); padding: 2px 6px; border-radius: 4px;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    cursor: pointer;
-    transition: all 0.2s;
-    position: relative;
+  }
+
+  /* ── Model ── */
+  .section { margin-top: 14px; }
+  .section-label { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+  .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .model-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 9px; padding: 9px 11px; cursor: pointer; transition: all 0.2s; position: relative;
   }
   .model-card:hover { border-color: var(--accent); }
-  .model-card.selected {
-    border-color: var(--accent);
-    background: rgba(124,106,247,0.1);
-  }
-  .model-card.selected::after {
-    content: '✓';
-    position: absolute;
-    top: 8px; right: 10px;
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .model-name {
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 2px;
-  }
-  .model-desc { font-size: 11px; color: var(--text2); }
-  .model-badge {
-    display: inline-block;
-    font-size: 9px;
-    font-weight: 600;
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-top: 4px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
+  .model-card.selected { border-color: var(--accent); background: rgba(124,106,247,0.1); }
+  .model-card.selected::after { content: '✓'; position: absolute; top: 7px; right: 9px; color: var(--accent); font-size: 11px; font-weight: 700; }
+  .model-name { font-size: 11px; font-weight: 600; margin-bottom: 1px; }
+  .model-desc { font-size: 10px; color: var(--text2); }
+  .model-badge { display: inline-block; font-size: 9px; font-weight: 600; padding: 2px 5px; border-radius: 3px; margin-top: 3px; letter-spacing: 0.4px; text-transform: uppercase; }
   .badge-fast { background: rgba(78,205,196,0.15); color: var(--accent2); }
   .badge-best { background: rgba(124,106,247,0.2); color: var(--accent); }
   .badge-free { background: rgba(255,209,102,0.15); color: var(--warning); }
 
   /* ── Options ── */
-  .options-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 8px;
-  }
+  .options-row { display: flex; gap: 7px; margin-top: 8px; }
   .option-toggle {
-    flex: 1;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-align: center;
-    font-size: 11px;
-    color: var(--text2);
-    font-family: 'DM Sans', sans-serif;
+    flex: 1; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 7px; padding: 7px 8px; cursor: pointer; transition: all 0.2s;
+    text-align: center; font-size: 10px; color: var(--text2); font-family: 'DM Sans', sans-serif;
   }
-  .option-toggle.on {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: rgba(124,106,247,0.1);
-  }
-  .option-toggle .toggle-icon { font-size: 14px; display: block; margin-bottom: 2px; }
+  .option-toggle.on { border-color: var(--accent); color: var(--accent); background: rgba(124,106,247,0.1); }
+  .option-toggle .ti { font-size: 13px; display: block; margin-bottom: 2px; }
 
-  /* ── Generate Button ── */
+  /* ── Generate ── */
   .generate-btn {
-    width: 100%;
-    margin-top: 20px;
-    padding: 14px;
+    width: 100%; margin-top: 16px; padding: 13px;
     background: linear-gradient(135deg, var(--accent), #9B8AF8);
-    border: none;
-    border-radius: 12px;
-    color: white;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    position: relative;
-    overflow: hidden;
+    border: none; border-radius: 11px; color: white; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
   }
-  .generate-btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1));
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .generate-btn:hover:not(:disabled)::before { opacity: 1; }
   .generate-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(124,106,247,0.4); }
-  .generate-btn:active:not(:disabled) { transform: translateY(0); }
-  .generate-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+  .generate-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
 
   /* ── Progress ── */
-  .progress-wrap {
-    margin-top: 16px;
-    display: none;
-  }
+  .progress-wrap { margin-top: 14px; display: none; }
   .progress-wrap.visible { display: block; }
-  .progress-bar-bg {
-    height: 4px;
-    background: var(--surface2);
-    border-radius: 2px;
-    overflow: hidden;
-    margin-bottom: 8px;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    border-radius: 2px;
-    transition: width 0.3s ease;
-    width: 0%;
-  }
-  .progress-text {
-    font-size: 11px;
-    color: var(--text2);
-    font-family: 'DM Mono', monospace;
-  }
+  .progress-bar-bg { height: 3px; background: var(--surface2); border-radius: 2px; overflow: hidden; margin-bottom: 7px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; transition: width 0.4s ease; width: 0%; }
+  .progress-text { font-size: 11px; color: var(--text2); font-family: 'DM Mono', monospace; }
 
-  /* ── Log ── */
   .log-box {
-    margin-top: 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    max-height: 120px;
-    overflow-y: auto;
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    color: var(--text2);
-    display: none;
+    margin-top: 10px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 9px; padding: 9px 11px; max-height: 110px; overflow-y: auto;
+    font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text2); display: none;
   }
   .log-box.visible { display: block; }
-  .log-line { padding: 2px 0; border-bottom: 1px solid var(--border); }
-  .log-line:last-child { border: none; }
+  .log-line { padding: 2px 0; }
   .log-line.success { color: var(--success); }
   .log-line.error { color: var(--error); }
   .log-line.info { color: var(--accent); }
 
-  /* ── Settings Panel ── */
-  .input-group { margin-bottom: 14px; }
-  .input-label { font-size: 11px; font-weight: 500; color: var(--text2); margin-bottom: 6px; display: block; letter-spacing: 0.5px; text-transform: uppercase; }
+  /* ── Settings ── */
+  .input-group { margin-bottom: 12px; }
+  .input-label { font-size: 10px; font-weight: 600; color: var(--text2); margin-bottom: 5px; display: block; letter-spacing: 0.5px; text-transform: uppercase; }
   .input-field {
-    width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    color: var(--text);
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    outline: none;
-    transition: border-color 0.2s;
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 7px; padding: 9px 11px; color: var(--text);
+    font-family: 'DM Mono', monospace; font-size: 11px; outline: none; transition: border-color 0.2s;
   }
   .input-field:focus { border-color: var(--accent); }
-  .input-field::placeholder { color: var(--text2); opacity: 0.5; }
-
+  .input-field::placeholder { color: var(--text2); opacity: 0.4; }
   .save-btn {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    transition: all 0.2s;
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+    padding: 9px 18px; border-radius: 7px; font-size: 12px; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
   }
   .save-btn:hover { border-color: var(--accent); color: var(--accent); }
-
   .info-box {
-    background: rgba(124,106,247,0.08);
-    border: 1px solid rgba(124,106,247,0.2);
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 12px;
-    color: var(--text2);
-    line-height: 1.6;
-    margin-top: 16px;
+    background: rgba(124,106,247,0.07); border: 1px solid rgba(124,106,247,0.18);
+    border-radius: 9px; padding: 11px 13px; font-size: 11px; color: var(--text2);
+    line-height: 1.6; margin-top: 14px;
   }
   .info-box a { color: var(--accent); text-decoration: none; }
+  .divider { height: 1px; background: var(--border); margin: 16px 0; }
 
   /* ── Toast ── */
   .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 18px;
-    font-size: 12px;
-    font-weight: 500;
-    opacity: 0;
-    transition: all 0.3s;
-    pointer-events: none;
-    white-space: nowrap;
-    z-index: 100;
+    position: fixed; bottom: 16px; left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 9px; padding: 9px 16px; font-size: 11px; font-weight: 500;
+    opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap; z-index: 2000;
   }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .toast.success { border-color: var(--success); color: var(--success); }
   .toast.error { border-color: var(--error); color: var(--error); }
 
-  /* ── Spinner ── */
   @keyframes spin { to { transform: rotate(360deg); } }
-  .spinner {
-    width: 16px; height: 16px;
-    border: 2px solid rgba(255,255,255,0.3);
-    border-top-color: white;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
+  .spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; }
 
-  /* ── Pulse animation for loading ── */
-  @keyframes pulse { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
-  .pulse { animation: pulse 1.5s ease-in-out infinite; }
-
-  /* ── File input hidden ── */
-  #file-input { display: none; }
-
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin: 20px 0;
-  }</style></head><body><div class="header"><div class="logo"><div class="logo-icon">✦</div><div class="logo-text">Screenshot<span>2Figma</span></div></div><button class="settings-btn" onclick="switchTab('settings')">⚙ Settings</button></div><div class="tabs"><button class="tab active" id="tab-convert" onclick="switchTab('convert')">Convert</button> <button class="tab" id="tab-settings" onclick="switchTab('settings')">Settings</button></div><div class="content"><div class="panel active" id="panel-convert"><div class="upload-zone" id="upload-zone" onclick="triggerUpload()"><input type="file" id="file-input" accept="image/*" onchange="handleFileSelect(event)"/><div id="upload-placeholder"><div class="upload-icon">🖼</div><div class="upload-title">Drop your screenshot here</div><div class="upload-hint">or click to browse · paste with <kbd>⌘V</kbd><br/>Supports PNG, JPG, WebP</div></div><img id="preview-img" style="display:none;"/><div class="preview-overlay" id="preview-overlay"><button class="overlay-btn" onclick="triggerUpload(); event.stopPropagation();">Change Image</button> <button class="overlay-btn" onclick="clearImage(); event.stopPropagation();" style="color:var(--error)">Remove</button></div></div><div class="section"><div class="section-label">AI Model</div><div class="model-grid"><div class="model-card selected" data-model="anthropic/claude-3.5-sonnet" onclick="selectModel(this)"><div class="model-name">Claude 3.5 Sonnet</div><div class="model-desc">Best layout accuracy</div><span class="model-badge badge-best">Recommended</span></div><div class="model-card" data-model="openai/gpt-4o" onclick="selectModel(this)"><div class="model-name">GPT-4o</div><div class="model-desc">Fast & reliable</div><span class="model-badge badge-fast">Fast</span></div><div class="model-card" data-model="google/gemini-2.0-flash-exp:free" onclick="selectModel(this)"><div class="model-name">Gemini 2.0 Flash</div><div class="model-desc">Google vision model</div><span class="model-badge badge-free">Free tier</span></div><div class="model-card" data-model="meta-llama/llama-3.2-11b-vision-instruct:free" onclick="selectModel(this)"><div class="model-name">Llama 3.2 Vision</div><div class="model-desc">Open source</div><span class="model-badge badge-free">Free tier</span></div></div></div><div class="section"><div class="section-label">Options</div><div class="options-row"><button class="option-toggle on" id="opt-shadows" onclick="toggleOption(this)"><span class="toggle-icon">🌫</span>Shadows</button> <button class="option-toggle on" id="opt-autolayout" onclick="toggleOption(this)"><span class="toggle-icon">⊞</span>Auto Layout</button> <button class="option-toggle on" id="opt-groups" onclick="toggleOption(this)"><span class="toggle-icon">▦</span>Group Layers</button> <button class="option-toggle" id="opt-verbose" onclick="toggleOption(this)"><span class="toggle-icon">📋</span>Verbose Log</button></div></div><button class="generate-btn" id="generate-btn" onclick="generate()" disabled="disabled"><span id="btn-icon">✦</span> <span id="btn-text">Generate Figma Design</span></button><div class="progress-wrap" id="progress-wrap"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div><div class="progress-text" id="progress-text">Initializing...</div></div><div class="log-box" id="log-box"></div></div><div class="panel" id="panel-settings"><div class="input-group"><label class="input-label">OpenRouter API Key</label> <input type="password" id="api-key-input" class="input-field" placeholder="sk-or-v1-..."/></div><button class="save-btn" onclick="saveApiKey()">Save Key</button><div class="divider"></div><div class="input-group"><label class="input-label">Custom Model ID</label> <input id="custom-model-input" class="input-field" placeholder="e.g. anthropic/claude-3-opus"/></div><div class="info-box">Get your API key from <a href="#" onclick="openLink('https://openrouter.ai/keys')">openrouter.ai/keys</a>.<br/>OpenRouter gives you unified access to 200+ AI models.<br/><br/>Your key is stored <strong>locally</strong> in Figma — never sent to any server other than OpenRouter.</div></div></div><div class="toast" id="toast"></div><script>// ── State ──────────────────────────────────────────────────────────────────
-let imageBase64 = null;
+  #file-input { display: none; }</style></head><body><div class="header"><div class="logo"><div class="logo-icon">✦</div><div class="logo-text">Screenshot<span>2Figma</span></div></div></div><div class="tabs"><button class="tab active" id="tab-convert" onclick="switchTab('convert')">Convert</button> <button class="tab" id="tab-settings" onclick="switchTab('settings')">Settings</button></div><div class="content"><div class="panel active" id="panel-convert"><div class="upload-zone" id="upload-zone" onclick="triggerUpload()"><input type="file" id="file-input" accept="image/*" onchange="handleFileSelect(event)"/><div id="upload-placeholder"><div class="upload-icon">🖼</div><div class="upload-title">Drop your screenshot here</div><div class="upload-hint">or click to browse · paste with <kbd>⌘V</kbd></div></div><img id="preview-img" style="display:none;"/><div class="preview-overlay" id="preview-overlay"><button class="overlay-btn" onclick="triggerUpload();event.stopPropagation()">Change</button> <button class="overlay-btn" onclick="openCropModal();event.stopPropagation()" style="color:var(--accent2)">✂ Crop</button> <button class="overlay-btn" onclick="clearImage();event.stopPropagation()" style="color:var(--error)">Remove</button></div></div><div class="crop-banner" id="crop-banner"><div class="crop-banner-text">✂ Tip: Crop out browser bars & backgrounds for a way better result</div><button class="crop-btn" onclick="openCropModal()">Crop Image</button></div><div class="section"><div class="section-label">AI Model</div><div class="model-grid"><div class="model-card selected" data-model="anthropic/claude-3.5-sonnet" onclick="selectModel(this)"><div class="model-name">Claude 3.5 Sonnet</div><div class="model-desc">Best layout accuracy</div><span class="model-badge badge-best">Recommended</span></div><div class="model-card" data-model="openai/gpt-4o" onclick="selectModel(this)"><div class="model-name">GPT-4o</div><div class="model-desc">Fast & reliable</div><span class="model-badge badge-fast">Fast</span></div><div class="model-card" data-model="google/gemini-2.0-flash-exp:free" onclick="selectModel(this)"><div class="model-name">Gemini 2.0 Flash</div><div class="model-desc">Google vision</div><span class="model-badge badge-free">Free</span></div><div class="model-card" data-model="meta-llama/llama-3.2-11b-vision-instruct:free" onclick="selectModel(this)"><div class="model-name">Llama 3.2 Vision</div><div class="model-desc">Open source</div><span class="model-badge badge-free">Free</span></div></div></div><div class="section"><div class="section-label">Options</div><div class="options-row"><button class="option-toggle on" id="opt-shadows" onclick="toggleOption(this)"><span class="ti">🌫</span>Shadows</button> <button class="option-toggle on" id="opt-autolayout" onclick="toggleOption(this)"><span class="ti">⊞</span>Auto Layout</button> <button class="option-toggle on" id="opt-groups" onclick="toggleOption(this)"><span class="ti">▦</span>Groups</button> <button class="option-toggle" id="opt-verbose" onclick="toggleOption(this)"><span class="ti">📋</span>Log</button></div></div><button class="generate-btn" id="generate-btn" onclick="generate()" disabled="disabled"><span id="btn-icon">✦</span> <span id="btn-text">Generate Figma Design</span></button><div class="progress-wrap" id="progress-wrap"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div><div class="progress-text" id="progress-text">Initializing...</div></div><div class="log-box" id="log-box"></div></div><div class="panel" id="panel-settings"><div class="input-group"><label class="input-label">OpenRouter API Key</label> <input type="password" id="api-key-input" class="input-field" placeholder="sk-or-v1-..."/></div><button class="save-btn" onclick="saveApiKey()">Save Key</button><div class="divider"></div><div class="input-group"><label class="input-label">Custom Model ID (optional)</label> <input id="custom-model-input" class="input-field" placeholder="e.g. anthropic/claude-3-opus"/></div><div class="info-box">Get your key from <a href="#">openrouter.ai/keys</a>.<br/>Stored locally in Figma — never sent anywhere except OpenRouter.</div></div></div><div class="crop-modal" id="crop-modal"><div class="crop-header"><div><div class="crop-title">✂ Crop Image</div><div class="crop-hint">Click and drag to select the area you want to keep</div></div><div class="crop-actions"><button class="crop-cancel" onclick="closeCropModal()">Cancel</button> <button class="crop-confirm" onclick="confirmCrop()">Apply Crop</button></div></div><div class="crop-body"><div class="crop-canvas-wrap" id="crop-canvas-wrap"><canvas id="crop-canvas"></canvas><div class="crop-selection" id="crop-selection" style="display:none;"><div class="crop-selection-handle handle-tl"></div><div class="crop-selection-handle handle-tr"></div><div class="crop-selection-handle handle-bl"></div><div class="crop-selection-handle handle-br"></div><div class="crop-dims" id="crop-dims"></div></div></div></div></div><div class="toast" id="toast"></div><script>// ── State ────────────────────────────────────────────────────────────────────
+let imageBase64 = null;       // current working image (possibly cropped)
+let originalBase64 = null;    // always the original upload
 let selectedModel = 'anthropic/claude-3.5-sonnet';
 let isGenerating = false;
 let apiKey = '';
+let imgNaturalW = 0, imgNaturalH = 0;
 
-// ── Init ───────────────────────────────────────────────────────────────────
+// Crop state
+let cropImg = new Image();
+let cropScale = 1;
+let isDragging = false;
+let isResizing = false;
+let resizeHandle = '';
+let dragStart = { x: 0, y: 0 };
+let cropRect = { x: 0, y: 0, w: 0, h: 0 };
+let startRect = { x: 0, y: 0, w: 0, h: 0 };
+
+// ── Init ─────────────────────────────────────────────────────────────────────
 window.onload = () => {
   parent.postMessage({ pluginMessage: { type: 'get-api-key' } }, '*');
   setupDragDrop();
   setupPaste();
+  setupCropEvents();
 };
 
 window.onmessage = (event) => {
   const msg = event.data.pluginMessage;
   if (!msg) return;
-
-  if (msg.type === 'api-key-loaded') {
-    apiKey = msg.key || '';
-    document.getElementById('api-key-input').value = apiKey;
-  }
-  if (msg.type === 'api-key-saved') {
-    showToast('API key saved ✓', 'success');
-  }
-  if (msg.type === 'progress') {
-    updateProgress(msg.message, msg.percent || null);
-  }
-  if (msg.type === 'generation-complete') {
-    onGenerationComplete();
-  }
-  if (msg.type === 'error') {
-    onError(msg.message);
-  }
+  if (msg.type === 'api-key-loaded') { apiKey = msg.key || ''; document.getElementById('api-key-input').value = apiKey; }
+  if (msg.type === 'api-key-saved') showToast('API key saved ✓', 'success');
+  if (msg.type === 'progress') updateProgress(msg.message, msg.percent || null);
+  if (msg.type === 'generation-complete') onGenerationComplete();
+  if (msg.type === 'error') onError(msg.message);
 };
 
-// ── Tab Switching ──────────────────────────────────────────────────────────
+// ── Tab ───────────────────────────────────────────────────────────────────────
 function switchTab(tab) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -471,26 +290,25 @@ function switchTab(tab) {
   document.getElementById('panel-' + tab).classList.add('active');
 }
 
-// ── Image Handling ─────────────────────────────────────────────────────────
-function triggerUpload() {
-  if (isGenerating) return;
-  document.getElementById('file-input').click();
-}
+// ── Image Upload ─────────────────────────────────────────────────────────────
+function triggerUpload() { if (!isGenerating) document.getElementById('file-input').click(); }
 
-function handleFileSelect(event) {
-  const file = event.target.files[0];
+function handleFileSelect(e) {
+  const file = e.target.files[0];
   if (file) loadImageFile(file);
 }
 
 function loadImageFile(file) {
-  if (!file.type.startsWith('image/')) {
-    showToast('Please upload an image file', 'error');
-    return;
-  }
+  if (!file.type.startsWith('image/')) { showToast('Please upload an image file', 'error'); return; }
   const reader = new FileReader();
   reader.onload = (e) => {
     const result = e.target.result;
-    imageBase64 = result.split(',')[1];
+    originalBase64 = result.split(',')[1];
+    imageBase64 = originalBase64;
+    // get natural dimensions
+    const tmp = new Image();
+    tmp.onload = () => { imgNaturalW = tmp.naturalWidth; imgNaturalH = tmp.naturalHeight; };
+    tmp.src = result;
     showPreview(result);
   };
   reader.readAsDataURL(file);
@@ -499,39 +317,33 @@ function loadImageFile(file) {
 function showPreview(dataUrl) {
   const zone = document.getElementById('upload-zone');
   const img = document.getElementById('preview-img');
-  const placeholder = document.getElementById('upload-placeholder');
-
   img.src = dataUrl;
   img.style.display = 'block';
-  placeholder.style.display = 'none';
+  document.getElementById('upload-placeholder').style.display = 'none';
   zone.classList.add('has-image');
   document.getElementById('generate-btn').disabled = false;
+  document.getElementById('crop-banner').style.display = 'flex';
   logLine('Image loaded ✓', 'success');
 }
 
 function clearImage() {
-  imageBase64 = null;
+  imageBase64 = null; originalBase64 = null;
   const zone = document.getElementById('upload-zone');
-  const img = document.getElementById('preview-img');
-  const placeholder = document.getElementById('upload-placeholder');
-  img.src = '';
-  img.style.display = 'none';
-  placeholder.style.display = 'block';
+  document.getElementById('preview-img').style.display = 'none';
+  document.getElementById('preview-img').src = '';
+  document.getElementById('upload-placeholder').style.display = 'block';
   zone.classList.remove('has-image');
   document.getElementById('generate-btn').disabled = true;
   document.getElementById('file-input').value = '';
+  document.getElementById('crop-banner').style.display = 'none';
 }
 
 function setupDragDrop() {
   const zone = document.getElementById('upload-zone');
-  zone.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    zone.classList.add('drag-over');
-  });
+  zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
   zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
   zone.addEventListener('drop', (e) => {
-    e.preventDefault();
-    zone.classList.remove('drag-over');
+    e.preventDefault(); zone.classList.remove('drag-over');
     const file = e.dataTransfer.files[0];
     if (file) loadImageFile(file);
   });
@@ -542,57 +354,241 @@ function setupPaste() {
     const items = e.clipboardData?.items;
     if (!items) return;
     for (const item of items) {
-      if (item.type.startsWith('image/')) {
-        const file = item.getAsFile();
-        if (file) loadImageFile(file);
-        break;
-      }
+      if (item.type.startsWith('image/')) { loadImageFile(item.getAsFile()); break; }
     }
   });
 }
 
-// ── Model Selection ────────────────────────────────────────────────────────
+// ── Crop ─────────────────────────────────────────────────────────────────────
+function openCropModal() {
+  if (!originalBase64) return;
+  const modal = document.getElementById('crop-modal');
+  modal.classList.add('open');
+
+  cropImg = new Image();
+  cropImg.onload = () => {
+    const canvas = document.getElementById('crop-canvas');
+    const wrap = document.getElementById('crop-canvas-wrap');
+    const maxW = window.innerWidth - 40;
+    const maxH = window.innerHeight - 160;
+    cropScale = Math.min(maxW / cropImg.naturalWidth, maxH / cropImg.naturalHeight, 1);
+    canvas.width = Math.floor(cropImg.naturalWidth * cropScale);
+    canvas.height = Math.floor(cropImg.naturalHeight * cropScale);
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(cropImg, 0, 0, canvas.width, canvas.height);
+
+    // Default selection = full image
+    cropRect = { x: 0, y: 0, w: canvas.width, h: canvas.height };
+    updateCropSelection();
+  };
+  cropImg.src = 'data:image/png;base64,' + originalBase64;
+}
+
+function closeCropModal() {
+  document.getElementById('crop-modal').classList.remove('open');
+  document.getElementById('crop-selection').style.display = 'none';
+}
+
+function updateCropSelection() {
+  const sel = document.getElementById('crop-selection');
+  const r = cropRect;
+  sel.style.display = 'block';
+  sel.style.left = r.x + 'px';
+  sel.style.top = r.y + 'px';
+  sel.style.width = Math.max(r.w, 2) + 'px';
+  sel.style.height = Math.max(r.h, 2) + 'px';
+  const nw = Math.round(r.w / cropScale);
+  const nh = Math.round(r.h / cropScale);
+  document.getElementById('crop-dims').textContent = nw + ' × ' + nh + 'px';
+}
+
+function setupCropEvents() {
+  const wrap = document.getElementById('crop-canvas-wrap');
+
+  wrap.addEventListener('mousedown', (e) => {
+    const rect = wrap.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+
+    // Check if clicking a handle
+    const handle = getResizeHandle(mx, my);
+    if (handle) {
+      isResizing = true;
+      resizeHandle = handle;
+      startRect = { ...cropRect };
+      dragStart = { x: mx, y: my };
+      return;
+    }
+
+    // Start new selection
+    isDragging = true;
+    dragStart = { x: mx, y: my };
+    cropRect = { x: mx, y: my, w: 0, h: 0 };
+    updateCropSelection();
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging && !isResizing) return;
+    const rect = wrap.getBoundingClientRect();
+    const mx = Math.max(0, Math.min(e.clientX - rect.left, wrap.offsetWidth));
+    const my = Math.max(0, Math.min(e.clientY - rect.top, wrap.offsetHeight));
+
+    if (isDragging) {
+      cropRect = {
+        x: Math.min(mx, dragStart.x),
+        y: Math.min(my, dragStart.y),
+        w: Math.abs(mx - dragStart.x),
+        h: Math.abs(my - dragStart.y),
+      };
+    } else if (isResizing) {
+      const dx = mx - dragStart.x;
+      const dy = my - dragStart.y;
+      const s = startRect;
+      if (resizeHandle === 'br') {
+        cropRect.w = Math.max(10, s.w + dx);
+        cropRect.h = Math.max(10, s.h + dy);
+      } else if (resizeHandle === 'bl') {
+        cropRect.x = Math.min(s.x + s.w - 10, s.x + dx);
+        cropRect.w = Math.max(10, s.w - dx);
+        cropRect.h = Math.max(10, s.h + dy);
+      } else if (resizeHandle === 'tr') {
+        cropRect.y = Math.min(s.y + s.h - 10, s.y + dy);
+        cropRect.w = Math.max(10, s.w + dx);
+        cropRect.h = Math.max(10, s.h - dy);
+      } else if (resizeHandle === 'tl') {
+        cropRect.x = Math.min(s.x + s.w - 10, s.x + dx);
+        cropRect.y = Math.min(s.y + s.h - 10, s.y + dy);
+        cropRect.w = Math.max(10, s.w - dx);
+        cropRect.h = Math.max(10, s.h - dy);
+      }
+    }
+    updateCropSelection();
+  });
+
+  window.addEventListener('mouseup', () => { isDragging = false; isResizing = false; });
+}
+
+function getResizeHandle(mx, my) {
+  const r = cropRect;
+  const hs = 12; // hit size
+  if (Math.abs(mx - r.x) < hs && Math.abs(my - r.y) < hs) return 'tl';
+  if (Math.abs(mx - (r.x + r.w)) < hs && Math.abs(my - r.y) < hs) return 'tr';
+  if (Math.abs(mx - r.x) < hs && Math.abs(my - (r.y + r.h)) < hs) return 'bl';
+  if (Math.abs(mx - (r.x + r.w)) < hs && Math.abs(my - (r.y + r.h)) < hs) return 'br';
+  return null;
+}
+
+function confirmCrop() {
+  if (cropRect.w < 5 || cropRect.h < 5) { showToast('Select a larger area', 'error'); return; }
+
+  // Draw cropped area to new canvas at original resolution
+  const scx = cropRect.x / cropScale;
+  const scy = cropRect.y / cropScale;
+  const scw = cropRect.w / cropScale;
+  const sch = cropRect.h / cropScale;
+
+  const out = document.createElement('canvas');
+  out.width = Math.round(scw);
+  out.height = Math.round(sch);
+  const ctx = out.getContext('2d');
+  ctx.drawImage(cropImg, scx, scy, scw, sch, 0, 0, out.width, out.height);
+
+  const cropped = out.toDataURL('image/png');
+  imageBase64 = cropped.split(',')[1];
+
+  // Update preview
+  document.getElementById('preview-img').src = cropped;
+  closeCropModal();
+  showToast('Crop applied ✓', 'success');
+  logLine(`Cropped to ${out.width}×${out.height}px`, 'success');
+}
+
+// ── Model ─────────────────────────────────────────────────────────────────────
 function selectModel(card) {
   document.querySelectorAll('.model-card').forEach(c => c.classList.remove('selected'));
   card.classList.add('selected');
   selectedModel = card.dataset.model;
 }
 
-function toggleOption(btn) {
-  btn.classList.toggle('on');
+function toggleOption(btn) { btn.classList.toggle('on'); }
+
+// ── Generate ──────────────────────────────────────────────────────────────────
+// ── Image crop helper ─────────────────────────────────────────────────────────
+// Crops a region from a base64 image and returns it as base64 PNG
+function cropImageRegion(base64, srcW, srcH, x, y, w, h) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      // Scale factors from design coords to actual image pixels
+      const scaleX = img.naturalWidth / srcW;
+      const scaleY = img.naturalHeight / srcH;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(w * scaleX);
+      canvas.height = Math.round(h * scaleY);
+      if (canvas.width < 1 || canvas.height < 1) { resolve(null); return; }
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, x * scaleX, y * scaleY, w * scaleX, h * scaleY, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/png');
+      resolve(dataUrl.split(',')[1]);
+    };
+    img.onerror = () => resolve(null);
+    img.src = 'data:image/png;base64,' + base64;
+  });
 }
 
-// ── Generate ───────────────────────────────────────────────────────────────
-async function generate() {
-  if (!imageBase64) { showToast('Please upload a screenshot first', 'error'); return; }
+// Walk the design tree and inject cropped image data for IMAGE layers
+async function injectImageData(layers, imageBase64, frameW, frameH, parentAbsX = 0, parentAbsY = 0) {
+  for (const layer of layers || []) {
+    const absX = parentAbsX + (layer.x || 0);
+    const absY = parentAbsY + (layer.y || 0);
+    if (layer.type === 'IMAGE') {
+      logLine(`Cropping image: ${layer.name}`, 'info');
+      const cropped = await cropImageRegion(imageBase64, frameW, frameH, absX, absY, layer.width, layer.height);
+      if (cropped) layer.imageData = cropped;
+    }
+    if (layer.children && layer.children.length > 0) {
+      await injectImageData(layer.children, imageBase64, frameW, frameH, absX, absY);
+    }
+  }
+}
 
+async function generate() {
+  if (!imageBase64) { showToast('Upload a screenshot first', 'error'); return; }
   const currentKey = document.getElementById('api-key-input').value.trim() || apiKey;
-  if (!currentKey) { showToast('Please add your OpenRouter API key in Settings', 'error'); switchTab('settings'); return; }
+  if (!currentKey) { showToast('Add your OpenRouter key in Settings', 'error'); switchTab('settings'); return; }
 
   apiKey = currentKey;
   isGenerating = true;
   setGeneratingState(true);
   showProgress(true);
-  clearLog();
-  showLog(true);
+  clearLog(); showLog(true);
 
   try {
-    logLine('Sending image to AI model...', 'info');
-    updateProgress('Analyzing screenshot with AI...', 5);
+    logLine('Sending to AI...', 'info');
+    updateProgress('Analyzing with AI...', 5);
 
     const customModel = document.getElementById('custom-model-input').value.trim();
     const model = customModel || selectedModel;
-
     const options = {
       shadows: document.getElementById('opt-shadows').classList.contains('on'),
       autoLayout: document.getElementById('opt-autolayout').classList.contains('on'),
       groups: document.getElementById('opt-groups').classList.contains('on'),
     };
 
-    const designTree = await analyzeScreenshot(imageBase64, apiKey, model, options);
-    logLine(`AI parsed ${countLayers(designTree.layers)} layers`, 'success');
-    updateProgress('Building Figma layers...', 40);
+    const designTree = await analyzeScreenshot(imageBase64, currentKey, model, options);
+    const layerCount = countLayers(designTree.layers);
+    logLine(`Parsed ${layerCount} layers`, 'success');
 
+    // Count image layers
+    const imgCount = countImageLayers(designTree.layers);
+    if (imgCount > 0) {
+      logLine(`Cropping ${imgCount} image region(s) from screenshot...`, 'info');
+      updateProgress(`Extracting ${imgCount} images...`, 35);
+      await injectImageData(designTree.layers, imageBase64, designTree.frame.width, designTree.frame.height);
+      logLine(`${imgCount} images embedded ✓`, 'success');
+    }
+
+    updateProgress('Building Figma layers...', 50);
     parent.postMessage({ pluginMessage: { type: 'generate-design', designTree } }, '*');
 
   } catch (err) {
@@ -600,9 +596,12 @@ async function generate() {
   }
 }
 
-async function analyzeScreenshot(base64, key, model, options) {
-  const prompt = buildPrompt(options);
+function countImageLayers(layers) {
+  if (!layers) return 0;
+  return layers.reduce((sum, l) => sum + (l.type === 'IMAGE' ? 1 : 0) + countImageLayers(l.children), 0);
+}
 
+async function analyzeScreenshot(base64, key, model, options) {
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: {
@@ -612,23 +611,15 @@ async function analyzeScreenshot(base64, key, model, options) {
       'X-Title': 'Screenshot to Figma Plugin',
     },
     body: JSON.stringify({
-      model: model,
-      max_tokens: 8000,
-      messages: [
-        {
-          role: 'user',
-          content: [
-            {
-              type: 'image_url',
-              image_url: { url: `data:image/png;base64,${base64}` },
-            },
-            {
-              type: 'text',
-              text: prompt,
-            },
-          ],
-        },
-      ],
+      model,
+      max_tokens: 12000,
+      messages: [{
+        role: 'user',
+        content: [
+          { type: 'image_url', image_url: { url: `data:image/png;base64,${base64}` } },
+          { type: 'text', text: buildPrompt(options) },
+        ],
+      }],
     }),
   });
 
@@ -639,88 +630,82 @@ async function analyzeScreenshot(base64, key, model, options) {
 
   const data = await response.json();
   const content = data.choices?.[0]?.message?.content;
-  if (!content) throw new Error('No response from AI model');
-
-  logLine('AI response received, parsing...', 'info');
+  if (!content) throw new Error('No response from model');
+  logLine('Response received, parsing...', 'info');
   return parseAIResponse(content);
 }
 
 function buildPrompt(options) {
-  return `Analyze this UI screenshot and convert it to a precise Figma design JSON.
+  return `You are a precise UI-to-Figma converter. Analyze this screenshot and output a JSON design tree that exactly replicates the layout.
 
-Return ONLY valid JSON — no markdown, no backticks, no explanation. Just raw JSON.
+CRITICAL RULES:
+- Output ONLY raw JSON. No markdown. No backticks. No explanation. Start with { end with }
+- Measure ALL coordinates and sizes in pixels based on the full image dimensions
+- Colors MUST be exact hex codes (#RRGGBB). Inspect carefully — do not guess
+- Every visible element MUST be included: navbars, cards, buttons, inputs, text, icons, dividers, backgrounds
+- Nested elements use coordinates RELATIVE to their parent frame's top-left corner
+- Text content must be EXACT as shown in the screenshot
+- Font sizes: estimate carefully based on visual size (navbar ~14px, headings ~24-48px, body ~14px, labels ~12px)
 
-JSON structure:
+JSON STRUCTURE:
 {
   "frame": {
-    "name": "Design Name",
-    "width": <number>,
-    "height": <number>,
-    "background": "<hex color>"
+    "name": "Page Name",
+    "width": <exact pixel width of the design area>,
+    "height": <exact pixel height>,
+    "background": "<background hex color>"
   },
-  "layers": [<layer objects>]
+  "layers": [<array of layer objects>]
 }
 
-Each layer object:
+LAYER OBJECT:
 {
   "type": "FRAME" | "RECTANGLE" | "TEXT" | "ELLIPSE" | "LINE",
-  "name": "<descriptive name>",
-  "x": <number>,
+  "name": "<descriptive name like 'Navbar', 'Hero Title', 'Product Card 1'>",
+  "x": <number — absolute x from root frame, or relative x inside parent>,
   "y": <number>,
-  "width": <number>,
-  "height": <number>,
-  "fill": "<hex>",
-  "cornerRadius": <number>,
-  "opacity": <0-1>,
-  ${options.shadows ? '"shadow": true,' : ''}
-  "border": { "color": "<hex>", "width": <number> },
-  ${options.autoLayout ? '"layoutMode": "HORIZONTAL" | "VERTICAL" | "NONE",' : ''}
-  "paddingTop": <number>,
-  "paddingBottom": <number>,
-  "paddingLeft": <number>,
-  "paddingRight": <number>,
-  "gap": <number>,
-  "children": [<nested layers>],
-  // TEXT only:
-  "content": "<text string>",
+  "width": <number, must be > 0>,
+  "height": <number, must be > 0>,
+  "fill": "<hex color or null>",
+  "cornerRadius": <number or 0>,
+  "opacity": <0.0–1.0, default 1>,
+  "shadow": <true or false>,
+  "border": { "color": "<hex>", "width": <number> } or null,
+  "children": [<nested layers — coordinates relative to this frame>],
+
+  // TEXT ONLY:
+  "content": "<exact visible text>",
   "fontSize": <number>,
   "fontWeight": "Regular" | "Medium" | "SemiBold" | "Bold",
-  "fontFamily": "<font name>",
   "color": "<hex>",
   "textAlign": "left" | "center" | "right"
 }
 
-Rules:
-1. Measure x/y/width/height in pixels relative to the full screenshot dimensions
-2. Use accurate hex colors (#RRGGBB format only)
-3. Nest layers logically — e.g. a card FRAME should contain its child text and icon layers
-4. Name layers descriptively: "Navbar", "Hero Title", "Primary Button", "Card", etc.
-5. Detect and include ALL visible text with exact content
-6. Include background shapes, cards, modals, navbars, sidebars, buttons, inputs
-7. ${options.groups ? 'Group related elements in FRAME containers' : 'Flatten layers without grouping'}
-8. ${options.shadows ? 'Set shadow:true on cards, modals, dropdowns' : 'Omit shadows'}
-9. Return ONLY the JSON object. Start with { and end with }`;
+LAYOUT RULES:
+1. Top-level layers use absolute coordinates from (0,0) = top-left of design
+2. Child layers inside a FRAME use coordinates relative to that frame
+3. FRAME layers act as containers — use them for: navbar, hero section, cards, buttons, sections
+4. TEXT layers must have content, fontSize, fontWeight, color
+5. RECTANGLE for backgrounds, cards, dividers, image placeholders
+6. ${options.shadows ? 'Add shadow:true on cards, modals, dropdowns, buttons' : 'Set shadow:false on all layers'}
+7. ${options.groups ? 'Group related elements: e.g. a card FRAME contains title TEXT + price TEXT + image RECTANGLE' : 'Keep layers flat, do not nest'}
+8. Be thorough — include EVERY visible element
+
+Now analyze the screenshot and return the full JSON:`;
 }
 
 function parseAIResponse(content) {
-  // Strip any markdown fences
-  let cleaned = content.trim();
-  cleaned = cleaned.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
-
-  // Find JSON object
-  const start = cleaned.indexOf('{');
-  const end = cleaned.lastIndexOf('}');
-  if (start === -1 || end === -1) throw new Error('AI did not return valid JSON structure');
-
-  const jsonStr = cleaned.substring(start, end + 1);
+  let s = content.trim()
+    .replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
+  const start = s.indexOf('{');
+  const end = s.lastIndexOf('}');
+  if (start === -1 || end === -1) throw new Error('AI did not return valid JSON');
+  const jsonStr = s.substring(start, end + 1);
   try {
     return JSON.parse(jsonStr);
-  } catch (e) {
-    // Try to fix common JSON issues
-    const fixed = jsonStr
-      .replace(/,\s*}/g, '}')
-      .replace(/,\s*]/g, ']')
-      .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?:/g, '"$2":');
+  } catch {
+    // Try to fix trailing commas
+    const fixed = jsonStr.replace(/,(\s*[}\]])/g, '$1');
     return JSON.parse(fixed);
   }
 }
@@ -730,39 +715,22 @@ function countLayers(layers) {
   return layers.reduce((sum, l) => sum + 1 + countLayers(l.children), 0);
 }
 
-// ── State Updates ──────────────────────────────────────────────────────────
+// ── UI State ──────────────────────────────────────────────────────────────────
 function setGeneratingState(on) {
   const btn = document.getElementById('generate-btn');
-  const icon = document.getElementById('btn-icon');
-  const text = document.getElementById('btn-text');
+  document.getElementById('btn-icon').innerHTML = on ? '<div class="spinner"></div>' : '✦';
+  document.getElementById('btn-text').textContent = on ? 'Generating...' : 'Generate Figma Design';
   btn.disabled = on;
-  if (on) {
-    icon.innerHTML = '<div class="spinner"></div>';
-    text.textContent = 'Generating...';
-  } else {
-    icon.textContent = '✦';
-    text.textContent = 'Generate Figma Design';
-  }
 }
 
-function showProgress(visible) {
-  document.getElementById('progress-wrap').classList.toggle('visible', visible);
-}
+function showProgress(v) { document.getElementById('progress-wrap').classList.toggle('visible', v); }
+function showLog(v) { document.getElementById('log-box').classList.toggle('visible', v); }
+function clearLog() { document.getElementById('log-box').innerHTML = ''; }
 
-function updateProgress(msg, percent) {
+function updateProgress(msg, pct) {
   document.getElementById('progress-text').textContent = msg;
-  if (percent !== null) {
-    document.getElementById('progress-fill').style.width = percent + '%';
-  }
+  if (pct !== null) document.getElementById('progress-fill').style.width = pct + '%';
   logLine(msg);
-}
-
-function showLog(visible) {
-  document.getElementById('log-box').classList.toggle('visible', visible);
-}
-
-function clearLog() {
-  document.getElementById('log-box').innerHTML = '';
 }
 
 function logLine(msg, type = '') {
@@ -771,7 +739,7 @@ function logLine(msg, type = '') {
   if (!verbose && type === '') return;
   const line = document.createElement('div');
   line.className = 'log-line ' + type;
-  line.textContent = `→ ${msg}`;
+  line.textContent = '→ ' + msg;
   box.appendChild(line);
   box.scrollTop = box.scrollHeight;
 }
@@ -780,36 +748,29 @@ function onGenerationComplete() {
   isGenerating = false;
   setGeneratingState(false);
   document.getElementById('progress-fill').style.width = '100%';
-  updateProgress('✓ Design generated successfully!', 100);
-  logLine('All layers created in Figma ✓', 'success');
-  showToast('Design generated! ✓', 'success');
+  updateProgress('✓ Done!', 100);
+  logLine('All layers created ✓', 'success');
+  showToast('Design generated ✓', 'success');
   setTimeout(() => showProgress(false), 3000);
 }
 
-function onError(message) {
+function onError(msg) {
   isGenerating = false;
   setGeneratingState(false);
   showProgress(false);
-  logLine('Error: ' + message, 'error');
-  showToast(message, 'error');
+  logLine('Error: ' + msg, 'error');
+  showToast(msg, 'error');
 }
 
-// ── Settings ───────────────────────────────────────────────────────────────
 function saveApiKey() {
   const key = document.getElementById('api-key-input').value.trim();
-  if (!key) { showToast('Please enter an API key', 'error'); return; }
+  if (!key) { showToast('Enter an API key', 'error'); return; }
   apiKey = key;
   parent.postMessage({ pluginMessage: { type: 'save-api-key', key } }, '*');
 }
 
-function openLink(url) {
-  window.open(url, '_blank');
-}
-
-// ── Toast ──────────────────────────────────────────────────────────────────
 function showToast(msg, type = '') {
-  const toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.className = 'toast ' + type + ' show';
-  setTimeout(() => { toast.classList.remove('show'); }, 3000);
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 3000);
 }</script><script defer="defer" src="ui.js"></script></body></html>
